@@ -10,9 +10,14 @@ class Anggota extends Model
 {
     protected $table = 'anggota';
 
+    protected $fillable = [
+        'nis',
+        'nama',
+        'kelas',
+    ];
+
     public function peminjaman()
-{
-    return $this->hasMany(Peminjaman::class);
+    {
+        return $this->hasMany(Peminjaman::class);
+    }
 }
-}
-    
