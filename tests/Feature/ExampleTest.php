@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\User;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
@@ -14,6 +14,14 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertRedirect(route('login'));
+    }
+
+    public function test_an_authenticated_user_is_redirected_to_dashboard(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/')
+            ->assertRedirect(route('dashboard'));
     }
 }
