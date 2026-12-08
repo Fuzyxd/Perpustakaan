@@ -17,8 +17,7 @@ class Anggota extends Model
     ];
 
     public function peminjaman()
-{
-    return $this->hasMany(Peminjaman::class);
+    {
+        return $this->hasMany(Peminjaman::class);
+    }
 }
-}
-    

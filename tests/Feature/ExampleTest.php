@@ -3,7 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+<<<<<<< HEAD
 use Illuminate\Foundation\Testing\RefreshDatabase;
+=======
+>>>>>>> db9d30c781b83baee09ac7607ded767536616067
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
